@@ -157,3 +157,9 @@ sh run_models_batch_uploaded.sh
 2. **Best Speed / Efficiency Tradeoff**: **ResNet-18** ran ~5x faster than VGG while retaining high breed accuracy (**90.0%**), making it the optimal choice for resource-constrained or real-time mobile deployment.
 3. **AlexNet Performance**: While AlexNet correctly identified 100% of dogs vs non-dogs, its breed classification accuracy was lower (**80.0%**).
 4. **Flip Invariance**: When testing horizontally mirrored images (`Dog_01.jpg` vs `Dog_02.jpg`), all three architectures maintained consistent predictions.
+
+---
+
+## Attribution & License
+
+Project structure inspired by the **Udacity AI Programming with Python** dog-breed classification benchmark; evaluation scripts, batch runners, and comparative benchmark results are maintained here. Licensed under the [MIT License](LICENSE).
