@@ -1,0 +1,22 @@
+[project]
+name = "dog-breed-image-classifier"
+version = "1.0.0"
+description = "Pretrained CNN benchmark CLI comparing VGG-16, ResNet-18, and AlexNet on dog breed classification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "pillow>=9.0.0",
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.ruff]
+line-length = 120

@@ -159,6 +159,8 @@ sh run_models_batch_uploaded.sh
 
 ---
 
-## Attribution & License
+## Attribution, Dataset Provenance & License
 
-Project structure inspired by the **Udacity AI Programming with Python** dog-breed classification benchmark; evaluation scripts, batch runners, and comparative benchmark results are maintained here. Licensed under the [MIT License](LICENSE).
+Project structure inspired by the **Udacity AI Programming with Python** dog-breed classification benchmark; evaluation scripts, batch runners, and comparative benchmark results are maintained here. Source code is licensed under the [MIT License](LICENSE).
+
+> **Image / Dataset Provenance:** The bundled sample fixtures in `pet_images/` (40 JPEGs) and `uploaded_images/` (4 JPEGs) are provided solely for educational, non-commercial benchmarking and reproducing the results in `results/`. They are **not** covered by the MIT code license; please verify upstream copyright/usage rights before redistributing or using them commercially. Oversized fixtures were resized to `<=512px` max edge while preserving aspect ratio for repository efficiency.
