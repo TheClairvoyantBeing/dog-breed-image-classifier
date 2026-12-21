@@ -16,9 +16,8 @@ An end-to-end deep learning project comparing pre-trained Convolutional Neural N
 ## 🗂️ Project Directory Structure
 
 ```text
-image_classifier/
+dog-breed-image-classifier/
 │
-├── .venv/                              # Python virtual environment (isolated dependencies)
 ├── pet_images/                         # 40 benchmark images (30 dog breeds, 10 non-dogs)
 ├── uploaded_images/                    # Custom test images (e.g. flipped images, objects)
 ├── results/                            # Output folder storing all benchmark reports
@@ -147,14 +146,14 @@ sh run_models_batch_uploaded.sh
 | **% Correct "Not-a-Dog"** | **100.0%** | 90.0% | **100.0%** |
 | **% Correct Dog Breed** | **93.3%** (28/30) | 90.0% (27/30) | 80.0% (24/30) |
 | **% Overall Label Match** | **87.5%** | 82.5% | 75.0% |
-| **Elapsed Runtime** | ~5 seconds | **~1 second** | **~1 second** |
+| **Elapsed Runtime** | ~6 seconds (`0:0:6`) | **~1 second** (`0:0:1`) | **~1 second** (`0:0:1`) |
 
 ---
 
 ## 💡 Key Findings & Model Recommendation
 
 1. **Best Overall Architecture**: **VGG-16** is the superior model for this task. It achieved a flawless **100.0%** accuracy at distinguishing dogs from non-dogs, and the highest breed identification accuracy at **93.3%**.
-2. **Best Speed / Efficiency Tradeoff**: **ResNet-18** ran ~5x faster than VGG while retaining high breed accuracy (**90.0%**), making it the optimal choice for resource-constrained or real-time mobile deployment.
+2. **Best Speed / Efficiency Tradeoff**: **ResNet-18** ran ~6x faster than VGG while retaining high breed accuracy (**90.0%**), making it the optimal choice for resource-constrained or real-time mobile deployment.
 3. **AlexNet Performance**: While AlexNet correctly identified 100% of dogs vs non-dogs, its breed classification accuracy was lower (**80.0%**).
 4. **Flip Invariance**: When testing horizontally mirrored images (`Dog_01.jpg` vs `Dog_02.jpg`), all three architectures maintained consistent predictions.
 

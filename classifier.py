@@ -9,14 +9,10 @@ pre-trained on ImageNet-1k, and handles image preprocessing and class prediction
 
 import ast
 import os
-import warnings
-from PIL import Image
 import torch
+from PIL import Image
 import torchvision.transforms as transforms
 import torchvision.models as tv_models
-
-# Suppress minor torchvision deprecation warnings
-warnings.filterwarnings('ignore')
 
 
 class LazyModels(dict):
@@ -93,6 +89,6 @@ def classifier(img_path, model_name):
         output = model(img_tensor)
 
     # Extract class index with highest probability
-    pred_idx = output.data.numpy().argmax()
+    pred_idx = int(output.detach().cpu().argmax().item())
 
     return imagenet_classes_dict[pred_idx]
