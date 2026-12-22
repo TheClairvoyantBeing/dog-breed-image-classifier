@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Image Classification & Label Comparison Module
 
@@ -8,6 +7,7 @@ the predicted ImageNet label against the ground-truth pet label.
 """
 
 import os
+
 from classifier import classifier
 
 

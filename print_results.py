@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Results Summary Formatter & Printer Module
 
@@ -44,7 +43,7 @@ def print_results(results_dic, results_stats_dic, model,
     )
     if print_incorrect_dogs and has_dog_misclassifications:
         print("\nINCORRECT Dog/NOT Dog Assignments:")
-        for filename, data in results_dic.items():
+        for data in results_dic.values():
             # A dog misclassification occurs when ground truth and predicted dog flags disagree
             if sum(data[3:]) == 1:
                 print(f"Real: {data[0]:>26}   Classifier: {data[1]:>30}")
@@ -55,7 +54,7 @@ def print_results(results_dic, results_stats_dic, model,
     )
     if print_incorrect_breed and has_breed_misclassifications:
         print("\nINCORRECT Dog Breed Assignment:")
-        for filename, data in results_dic.items():
+        for data in results_dic.values():
             # Both pet and classifier agree it is a dog, but breed label does not match
             if sum(data[3:]) == 2 and data[2] == 0:
                 print(f"Real: {data[0]:>26}   Classifier: {data[1]:>30}")

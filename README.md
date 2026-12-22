@@ -30,14 +30,15 @@ dog-breed-image-classifier/
 │   └── check_images.txt                # Technical answers on uploaded images evaluation
 │
 ├── check_images.py                     # Main orchestrator pipeline with timer & validation
-├── classifier.py                       # Pretrained PyTorch inference engine (lazy loading)
+├── classifier.py                       # Pretrained PyTorch inference engine (ClassifierEngine lazy cache)
 ├── get_input_args.py                   # Command-line argument parser (--dir, --arch, --dogfile)
 ├── get_pet_labels.py                   # Extracts ground-truth labels from image filenames
 ├── classify_images.py                  # Runs CNN inference and compares predictions with truth
 ├── adjust_results4_isadog.py           # Flags images as 'dog' or 'not-dog' using dognames.txt
-├── calculates_results_stats.py         # Computes counts and percentage accuracy metrics
+├── calculates_results_stats.py         # Counts, percentages, Wilson 95% CIs, and input guards
 ├── print_results.py                    # Formats summary tables and misclassification logs
 ├── test_classifier.py                  # Standalone test script for model inference
+├── tests/                              # Offline unit tests (pipeline, Wilson CIs, validation)
 ├── print_functions_for_lab_checks.py   # Lab assertion checks for pipeline validation
 ├── dognames.txt                        # Reference database of 225 valid dog breeds
 ├── imagenet1000_clsid_to_human.txt     # ImageNet class ID to label dictionary
@@ -56,12 +57,12 @@ dog-breed-image-classifier/
 | File | Purpose & Responsibilities |
 | :--- | :--- |
 | **`check_images.py`** | Main entrypoint. Measures program execution runtime, orchestrates the complete pipeline, and outputs final statistics. |
-| **`classifier.py`** | Wraps `torchvision.models` (VGG16, ResNet18, AlexNet) using a lazy-loading proxy dictionary. Standardizes input tensors with ImageNet mean/std normalization and performs evaluation mode inference. |
+| **`classifier.py`** | Encapsulates `torchvision.models` (VGG-16, ResNet-18, AlexNet) via a flat `MODEL_SPECS` registry and thread-safe `ClassifierEngine` lazy cache. Validates image paths and `UnidentifiedImageError`, normalizes inputs, and keeps the `classifier(img_path, model_name)` signature compatible. |
 | **`get_input_args.py`** | Implements `argparse` to parse `--dir` (default: `pet_images/`), `--arch` (default: `vgg`), and `--dogfile` (default: `dognames.txt`). |
 | **`get_pet_labels.py`** | Parses image filenames (e.g. `Boston_terrier_02259.jpg` $\rightarrow$ `boston terrier`), strips numbers/extensions, and creates the ground truth dictionary. |
 | **`classify_images.py`** | Invokes `classifier()`, formats model labels to lowercase/trimmed text, and records match flags (1/0) against ground truth. |
 | **`adjust_results4_isadog.py`** | Checks ground truth and predicted labels against `dognames.txt` to determine if each is a dog (1/0). |
-| **`calculates_results_stats.py`** | Calculates summary counts (`n_images`, `n_dogs_img`, `n_correct_breed`, etc.) and percentage metrics (`pct_correct_dogs`, `pct_correct_breed`, etc.). |
+| **`calculates_results_stats.py`** | Validates `results_dic` preconditions, calculates summary counts (`n_images`, `n_dogs_img`, `n_correct_breed`, etc.) and percentage metrics, and exposes `wilson_confidence_interval()`. |
 | **`print_results.py`** | Prints formatted summary tables and optional logs for misclassified dogs or breeds. |
 
 ---
@@ -142,11 +143,21 @@ sh run_models_batch_uploaded.sh
 | :--- | :---: | :---: | :---: |
 | **Total Images** | 40 | 40 | 40 |
 | **Dog Images / Non-Dog Images** | 30 / 10 | 30 / 10 | 30 / 10 |
-| **% Correct "Dogs"** | **100.0%** | **100.0%** | **100.0%** |
-| **% Correct "Not-a-Dog"** | **100.0%** | 90.0% | **100.0%** |
-| **% Correct Dog Breed** | **93.3%** (28/30) | 90.0% (27/30) | 80.0% (24/30) |
-| **% Overall Label Match** | **87.5%** | 82.5% | 75.0% |
+| **% Correct "Dogs" (95% Wilson CI)** | **100.0%** (30/30, [88.6%, 100.0%]) | **100.0%** (30/30, [88.6%, 100.0%]) | **100.0%** (30/30, [88.6%, 100.0%]) |
+| **% Correct "Not-a-Dog" (95% Wilson CI)** | **100.0%** (10/10, [72.2%, 100.0%]) | 90.0% (9/10, [59.6%, 98.2%]) | **100.0%** (10/10, [72.2%, 100.0%]) |
+| **% Correct Dog Breed (95% Wilson CI)** | **93.3%** (28/30, [78.7%, 98.2%]) | 90.0% (27/30, [74.4%, 96.5%]) | 80.0% (24/30, [62.7%, 90.5%]) |
+| **% Overall Label Match (95% Wilson CI)** | **87.5%** (35/40, [73.9%, 94.5%]) | 82.5% (33/40, [68.1%, 91.3%]) | 75.0% (30/40, [59.8%, 85.8%]) |
 | **Elapsed Runtime** | ~6 seconds (`0:0:6`) | **~1 second** (`0:0:1`) | **~1 second** (`0:0:1`) |
+
+> **Statistical Note:** With only `n=40` benchmark images (`n=30` dogs, `n=10` non-dogs), Wilson 95% confidence intervals overlap substantially across architectures. Treat this benchmark as a reproducible smoke comparison rather than a statistically powered ranking.
+
+### Model Footprint (ImageNet-1k `torchvision` Pretrained Weights)
+
+| Architecture | `torchvision` Builder | Parameters (Approx.) | Pretrained Weight Size |
+| :--- | :--- | :---: | :---: |
+| **VGG-16** | `vgg16(weights=VGG16_Weights.DEFAULT)` | 138.4M | ~528 MB |
+| **AlexNet** | `alexnet(weights=AlexNet_Weights.DEFAULT)` | 61.1M | ~233 MB |
+| **ResNet-18** | `resnet18(weights=ResNet18_Weights.DEFAULT)` | 11.7M | ~45 MB |
 
 ---
 

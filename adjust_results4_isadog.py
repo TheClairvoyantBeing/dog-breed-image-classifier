@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Dog vs. Non-Dog Verification Module
 
@@ -27,7 +26,7 @@ def adjust_results4_isadog(results_dic, dogfile):
     """
     # Load dog names into a hash set / dictionary for fast O(1) membership checks
     dognames_dic = dict()
-    with open(dogfile, 'r', encoding='utf-8') as infile:
+    with open(dogfile, encoding='utf-8') as infile:
         for line in infile:
             dogname = line.strip()
             if dogname and dogname not in dognames_dic:

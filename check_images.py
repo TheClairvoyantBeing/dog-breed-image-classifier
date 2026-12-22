@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Image Classifier Benchmark Driver Script
 
@@ -12,21 +11,22 @@ Usage:
 
 from time import time
 
-# Helper check functions for lab validation
-from print_functions_for_lab_checks import (
-    check_command_line_arguments,
-    check_creating_pet_image_labels,
-    check_classifying_images,
-    check_classifying_labels_as_dogs,
-    check_calculating_results
-)
+from adjust_results4_isadog import adjust_results4_isadog
+from calculates_results_stats import calculates_results_stats
+from classify_images import classify_images
 
 # Pipeline modules
 from get_input_args import get_input_args
 from get_pet_labels import get_pet_labels
-from classify_images import classify_images
-from adjust_results4_isadog import adjust_results4_isadog
-from calculates_results_stats import calculates_results_stats
+
+# Helper check functions for lab validation
+from print_functions_for_lab_checks import (
+    check_calculating_results,
+    check_classifying_images,
+    check_classifying_labels_as_dogs,
+    check_command_line_arguments,
+    check_creating_pet_image_labels,
+)
 from print_results import print_results
 
 

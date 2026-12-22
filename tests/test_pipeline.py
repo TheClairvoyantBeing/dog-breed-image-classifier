@@ -13,9 +13,9 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from adjust_results4_isadog import adjust_results4_isadog
-from calculates_results_stats import calculates_results_stats
-from get_pet_labels import get_pet_labels
+from adjust_results4_isadog import adjust_results4_isadog  # noqa: E402
+from calculates_results_stats import calculates_results_stats  # noqa: E402
+from get_pet_labels import get_pet_labels  # noqa: E402
 
 
 class TestDogBreedPipeline(unittest.TestCase):
@@ -54,6 +54,7 @@ class TestDogBreedPipeline(unittest.TestCase):
         mock_classifier_mod = type("MockClassifierMod", (), {"classifier": lambda path, arch: "Collie, rough"})
         with patch.dict(sys.modules, {"classifier": mock_classifier_mod}):
             import importlib
+
             import classify_images as ci_mod
             importlib.reload(ci_mod)
             results = {"Collie_03797.jpg": ["collie"]}

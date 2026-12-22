@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "dog-breed-image-classifier"
-version = "1.0.0"
+version = "1.1.0"
 description = "Pretrained CNN benchmark CLI comparing VGG-16, ResNet-18, and AlexNet on dog breed classification"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,9 +18,27 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "mypy>=1.10.0",
     "pytest>=8.0.0",
     "ruff>=0.6.0",
 ]
 
+[tool.setuptools]
+py-modules = [
+    "adjust_results4_isadog",
+    "calculates_results_stats",
+    "check_images",
+    "classifier",
+    "classify_images",
+    "get_input_args",
+    "get_pet_labels",
+    "print_functions_for_lab_checks",
+    "print_results",
+]
+
 [tool.ruff]
 line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S110"]
